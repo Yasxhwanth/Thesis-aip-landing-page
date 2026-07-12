@@ -3,12 +3,12 @@ import './globals.css';
 import { ThemeProvider } from '@/components/ThemeProvider';
 
 export const metadata: Metadata = {
-  title: 'Thesis AIP // Manufacturing Intelligence Platform',
-  description: 'We\'re building Thesis AIP to become the enterprise intelligence platform for modern manufacturing—connecting machines, people, data, and AI agents into a unified operational model that helps teams make faster, better-informed decisions.',
+  title: 'Thesis AIP // Turning Enterprise Data into Actionable Decisions',
+  description: 'Thesis AIP is the enterprise intelligence platform built for modern manufacturing—turning enterprise data into actionable decisions.',
   keywords: ['manufacturing AI', 'industrial intelligence', 'enterprise AI', 'ontology', 'Thesis AIP', 'agentic workflow'],
   openGraph: {
-    title: 'Thesis AIP // Manufacturing Intelligence Platform',
-    description: 'We\'re building Thesis AIP to become the enterprise intelligence platform for modern manufacturing.',
+    title: 'Thesis AIP // Turning Enterprise Data into Actionable Decisions',
+    description: 'Thesis AIP is the enterprise intelligence platform built for modern manufacturing—turning enterprise data into actionable decisions.',
     type: 'website',
   },
 };

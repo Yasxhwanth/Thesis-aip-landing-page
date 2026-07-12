@@ -42,7 +42,7 @@ export default function HeroSection() {
         <p className={styles.eyebrow}>AI-POWERED MANUFACTURING INTELLIGENCE</p>
         <ScrambleText
           as="h1"
-          text="Enterprise Intelligence, Built for Manufacturing"
+          text="Thesis AIP — Enterprise Intelligence, Built for Manufacturing"
           className={styles.mainTitle}
           delay={0}
           speed={25}
