@@ -3,11 +3,11 @@ import './globals.css';
 import { ThemeProvider } from '@/components/ThemeProvider';
 
 export const metadata: Metadata = {
-  title: 'Thesis AIP // Turning Enterprise Data into Actionable Decisions',
+  title: 'Thesis AIP',
   description: 'Thesis AIP is the enterprise intelligence platform built for modern manufacturing—turning enterprise data into actionable decisions.',
   keywords: ['manufacturing AI', 'industrial intelligence', 'enterprise AI', 'ontology', 'Thesis AIP', 'agentic workflow'],
   openGraph: {
-    title: 'Thesis AIP // Turning Enterprise Data into Actionable Decisions',
+    title: 'Thesis AIP',
     description: 'Thesis AIP is the enterprise intelligence platform built for modern manufacturing—turning enterprise data into actionable decisions.',
     type: 'website',
   },
