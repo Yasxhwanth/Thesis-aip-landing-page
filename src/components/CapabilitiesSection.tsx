@@ -27,7 +27,7 @@ export default function CapabilitiesSection() {
           <div>
             <div className={styles.container}>
               <video
-                src="/videos/aip.mp4"
+                src="/videos/video_project.mp4"
                 autoPlay
                 loop
                 muted
