@@ -1,0 +1,217 @@
+/* ═══════════════════════════════════
+   CAPABILITIES GRID — Utilitarian White
+   ═══════════════════════════════════ */
+
+.section {
+  background: #fff;
+  padding: 80px 48px 0;
+  border-top: 1px solid #e0ddd8;
+  border-bottom: 1px solid #e0ddd8;
+  position: relative;
+  z-index: 2;
+}
+
+.inner { max-width: 1360px; margin: 0 auto; }
+
+/* ── Header ── */
+.headerRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  padding-bottom: 28px;
+  border-bottom: 1px solid #e0ddd8;
+  gap: 24px;
+}
+
+.siteTag {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: #0d0d0d;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+.siteTagLine {
+  display: block;
+  width: 40px;
+  height: 1px;
+  background: #0d0d0d;
+}
+
+.title {
+  font-size: clamp(36px, 4.5vw, 56px);
+  font-weight: 700;
+  color: #0d0d0d;
+  letter-spacing: -0.03em;
+  line-height: 1.0;
+  margin-bottom: 12px;
+}
+
+.desc {
+  font-size: 13px;
+  color: #666;
+  line-height: 1.55;
+  max-width: 260px;
+}
+
+/* ── Toggle ── */
+.toggleGroup {
+  display: inline-flex;
+  border: 1.5px solid #0d0d0d;
+  flex-shrink: 0;
+  align-self: flex-start;
+}
+.toggleBtn {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  padding: 8px 18px;
+  border: none;
+  background: none;
+  cursor: pointer;
+  color: #0d0d0d;
+}
+.toggleBtnActive { background: #0d0d0d; color: #fff; }
+
+/* ── Capability Grid ── */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border-left: 1px solid #e0ddd8;
+  border-top: 1px solid #e0ddd8;
+}
+
+/* ── Individual Card ── */
+.card {
+  border-right: 1px solid #e0ddd8;
+  border-bottom: 1px solid #e0ddd8;
+  padding: 36px 32px 28px;
+  background: #fff;
+}
+
+.cardNum {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  color: #0d0d0d;
+  display: block;
+  margin-bottom: 5px;
+}
+.cardNumBar {
+  width: 22px;
+  height: 2px;
+  background: #0d0d0d;
+  margin-bottom: 22px;
+}
+
+.visualWrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 22px;
+}
+
+.cardTitle {
+  font-size: 22px;
+  font-weight: 700;
+  color: #0d0d0d;
+  letter-spacing: -0.01em;
+  margin-bottom: 14px;
+  text-transform: none;
+}
+
+.list { border-top: 1px solid #e0ddd8; }
+
+.listItem {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 0;
+  border-bottom: 1px solid #e0ddd8;
+  font-size: 13px;
+  color: #333;
+  text-decoration: none;
+  transition: color 0.15s;
+}
+.listItem:hover { color: #0d0d0d; }
+
+.itemArrow {
+  color: #999;
+  transition: transform 0.2s, color 0.2s;
+}
+.listItem:hover .itemArrow { transform: translateX(3px); color: #0d0d0d; }
+
+/* ── Products alternate mode ── */
+.prodCard {
+  border-right: 1px solid #e0ddd8;
+  border-bottom: 1px solid #e0ddd8;
+  padding: 36px 32px;
+  background: #fff;
+}
+.prodHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #e0ddd8;
+  margin-bottom: 16px;
+}
+.prodNum { font-family: var(--font-mono); font-size: 11px; font-weight: 700; color: #0d0d0d; }
+.prodTag {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.06em;
+  color: #888;
+  border: 1px solid #e0ddd8;
+  padding: 2px 8px;
+}
+.prodTitle { font-size: 18px; font-weight: 700; color: #0d0d0d; margin-bottom: 10px; }
+.prodDesc { font-size: 13px; color: #555; line-height: 1.6; }
+
+/* ── Footer bar ── */
+.footerBar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 1px solid #e0ddd8;
+  padding: 20px 0;
+}
+.footerLeft {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: #0d0d0d;
+}
+.footerRight {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  color: #666;
+}
+.starIcon { font-size: 14px; color: #0d0d0d; }
+
+/* ── Responsive ── */
+@media (max-width: 1024px) {
+  .grid { grid-template-columns: repeat(2, 1fr); }
+  .headerRow { flex-direction: column; align-items: flex-start; }
+}
+@media (max-width: 640px) {
+  .headerRow { align-items: center; text-align: center; }
+  .desc { margin: 0 auto 16px; }
+  .toggleGroup { align-self: center; display: flex; width: 100%; max-width: 320px; justify-content: center; }
+  .toggleBtn { flex: 1; text-align: center; }
+  .grid { grid-template-columns: 1fr; }
+  .section { padding: 60px 20px 0; }
+}

@@ -1,0 +1,51 @@
+/* ── Diagram wrapper ─────────────────────────────────────────────────────── */
+.diagram {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.8s var(--ease), transform 0.8s var(--ease);
+}
+.diagramVisible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ── SVG canvas ──────────────────────────────────────────────────────────── */
+.svg {
+  display: block;
+  width: 100%;
+  background: var(--bg-main);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  box-shadow: var(--shadow-card);
+  overflow: visible;
+}
+
+/* ── Make ALL text inside the SVG bold by default ────────────────────────── */
+.svgBold text {
+  font-weight: 700;
+}
+
+/* ── Legend bar ──────────────────────────────────────────────────────────── */
+.legend {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  margin-top: 16px;
+  padding: 14px 20px;
+  border: 1px solid var(--border);
+  border-top: none;
+  border-radius: 0 0 4px 4px;
+  background: var(--bg-surface);
+}
+.legendItem {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.legendLabel {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.1em;
+  color: var(--text-muted);
+  text-transform: uppercase;
+}

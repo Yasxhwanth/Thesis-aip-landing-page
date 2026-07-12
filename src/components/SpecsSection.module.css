@@ -1,0 +1,37 @@
+.tableWrap {
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  overflow: hidden;
+  overflow-x: auto;
+}
+.table { width: 100%; border-collapse: collapse; text-align: left; font-size: 13px; min-width: 700px; }
+.table th, .table td { padding: 18px 24px; border-bottom: 1px solid var(--border); }
+.table tr:last-child td { border-bottom: none; }
+.table th {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.1em;
+  color: var(--text-muted);
+  font-weight: 700;
+  text-transform: uppercase;
+  background: var(--bg-elevated);
+}
+.table tr:hover td { background: var(--accent-dim); }
+.specName {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--text-primary);
+  letter-spacing: 0.02em;
+}
+.cellDim { color: var(--text-dim); }
+.hlCol {
+  border-left: 1px solid var(--border-hover);
+  background: var(--accent-dim);
+}
+.cellYaip {
+  color: var(--text-primary);
+  font-weight: 600;
+}
+

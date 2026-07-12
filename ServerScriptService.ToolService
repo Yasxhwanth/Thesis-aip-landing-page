@@ -1,0 +1,242 @@
+-- ToolService
+-- Clones pre-built tool templates from ServerStorage.ToolTemplates
+-- into the player's Backpack.
+--
+-- Templates live in ServerStorage.ToolTemplates:
+--   StunBaton     - melee zap, ragdolls target + forces Mom drop
+--   CardboardBox  - stealth disguise, bypasses alarms & traps
+--   GrappleRope   - ranged hook that yanks a Mom from a carrier
+
+local ToolService = {}
+
+local ServerStorage = game:GetService("ServerStorage")
+local Players       = game:GetService("Players")
+
+local templates
+
+local function getTemplates()
+    if not templates or not templates.Parent then
+        templates = ServerStorage:WaitForChild("ToolTemplates", 10)
+    end
+    
+    -- Programmatically build SlappingGlove template if missing
+    if templates and not templates:FindFirstChild("SlappingGlove") then
+        local glove = Instance.new("Tool")
+        glove.Name = "SlappingGlove"
+        glove.RequiresHandle = true
+        glove.ToolTip = "Slap players into the sky!"
+        
+        local handle = Instance.new("Part")
+        handle.Name = "Handle"
+        handle.Size = Vector3.new(1.5, 1.5, 1.5)
+        handle.Color = Color3.fromRGB(255, 40, 40)
+        handle.Material = Enum.Material.SmoothPlastic
+        handle.Parent = glove
+        
+        local cuff = Instance.new("Part")
+        cuff.Name = "Cuff"
+        cuff.Size = Vector3.new(1.7, 0.4, 1.7)
+        cuff.Color = Color3.fromRGB(240, 240, 240)
+        cuff.Material = Enum.Material.SmoothPlastic
+        cuff.Position = handle.Position + Vector3.new(0, 0, -0.6)
+        cuff.Parent = glove
+        
+        local weld = Instance.new("WeldConstraint")
+        weld.Part0 = handle
+        weld.Part1 = cuff
+        weld.Parent = cuff
+        
+        glove.Parent = templates
+        print("[ToolService] Created SlappingGlove template.")
+    end
+    
+    return templates
+end
+
+local function giveToolByName(player, toolName)
+    local folder = getTemplates()
+    if not folder then
+        warn("[ToolService] ToolTemplates folder not found")
+        return
+    end
+    local template = folder:FindFirstChild(toolName)
+    if not template then
+        warn("[ToolService] Template '" .. toolName .. "' not found")
+        return
+    end
+    local clone = template:Clone()
+    clone.Parent = player.Backpack
+    print("[ToolService] Gave " .. toolName .. " to " .. player.Name)
+end
+
+function ToolService.giveStunBaton(player)
+    giveToolByName(player, "StunBaton")
+end
+
+function ToolService.giveCardboardBox(player)
+    giveToolByName(player, "CardboardBox")
+end
+
+function ToolService.giveGrappleRope(player)
+    giveToolByName(player, "GrappleRope")
+end
+
+function ToolService.giveStarterKit(player)
+    giveToolByName(player, "SlappingGlove")
+    ToolService.giveStunBaton(player)
+    ToolService.giveCardboardBox(player)
+    ToolService.giveGrappleRope(player)
+end
+
+function ToolService.init()
+    local function hookCharacter(player, character)
+        character.ChildAdded:Connect(function(child)
+            if not child:IsA("Tool") then return end
+            
+            local handle = child:WaitForChild("Handle", 5)
+            if not handle then return end
+            
+            local COOLDOWN = 1.5
+            local lastUse = 0
+            
+            child.Activated:Connect(function()
+                local now = tick()
+                if now - lastUse < COOLDOWN then return end
+                lastUse = now
+                
+                local myChar = child.Parent
+                local myHrp = myChar and myChar:FindFirstChild("HumanoidRootPart")
+                if not myHrp then return end
+                
+                local TrapService = require(game.ServerScriptService.TrapService)
+                
+                if child.Name == "SlappingGlove" then
+                    -- Sound
+                    local snd = Instance.new("Sound")
+                    snd.SoundId = "rbxassetid://568102379"
+                    snd.Volume = 1.0
+                    snd.Parent = handle
+                    snd:Play()
+                    game:GetService("Debris"):AddItem(snd, 2)
+                    
+                    -- Target detection
+                    local frontPos = myHrp.Position + myHrp.CFrame.LookVector * 4
+                    local hitParts = workspace:GetPartBoundsInRadius(frontPos, 7.5)
+                    local hitCharacters = {}
+                    
+                    for _, part in ipairs(hitParts) do
+                        local char = part.Parent
+                        if char == myChar then continue end
+                        local hum = char and char:FindFirstChildOfClass("Humanoid")
+                        local tHrp = char and char:FindFirstChild("HumanoidRootPart")
+                        if hum and tHrp and hum.Health > 0 and not hitCharacters[char] then
+                            hitCharacters[char] = true
+                            
+                            -- Trigger knockback/ragdoll using TrapService YeetHammer
+                            TrapService.triggerTrap(char, "YeetHammer", myHrp.Position)
+                            
+                            -- Floating billboard text VFX
+                            local head = char:FindFirstChild("Head")
+                            if head then
+                                local bgui = Instance.new("BillboardGui")
+                                bgui.Size = UDim2.new(4, 0, 1.5, 0)
+                                bgui.StudsOffset = Vector3.new(0, 3, 0)
+                                bgui.Adornee = head
+                                bgui.Parent = head
+                                
+                                local text = Instance.new("TextLabel")
+                                text.Size = UDim2.new(1, 0, 1, 0)
+                                text.BackgroundTransparency = 1
+                                text.Text = "💥 SLAP!"
+                                text.TextColor3 = Color3.fromRGB(255, 50, 50)
+                                text.TextStrokeColor3 = Color3.fromRGB(255, 255, 255)
+                                text.TextStrokeTransparency = 0
+                                text.Font = Enum.Font.FredokaOne
+                                text.TextSize = 32
+                                text.Parent = bgui
+                                
+                                game:GetService("Debris"):AddItem(bgui, 1.2)
+                                
+                                task.spawn(function()
+                                    for t = 0, 1, 0.1 do
+                                        if bgui and bgui.Parent then
+                                            bgui.StudsOffset = Vector3.new(0, 3 + (t * 2), 0)
+                                            text.TextTransparency = t
+                                            text.TextStrokeTransparency = t
+                                            task.wait(0.08)
+                                        end
+                                    end
+                                end)
+                            end
+                        end
+                    end
+                    
+                elseif child.Name == "Banana Launcher" then
+                    local ammo = child:FindFirstChild("Ammo")
+                    if not ammo or ammo.Value <= 0 then return end
+                    ammo.Value = ammo.Value - 1
+                    
+                    -- Spawn flying peel
+                    local peel = Instance.new("Part")
+                    peel.Name = "BananaPeel"
+                    peel.Size = Vector3.new(2, 0.4, 2)
+                    peel.Color = Color3.fromRGB(255, 255, 0)
+                    peel.Position = handle.Position + handle.CFrame.LookVector * 4
+                    peel.AssemblyLinearVelocity = handle.CFrame.LookVector * 60 + Vector3.new(0, 10, 0)
+                    peel.Parent = workspace
+                    
+                    -- Banana peel visuals (yellow cylinder mesh)
+                    local mesh = Instance.new("SpecialMesh")
+                    mesh.MeshType = Enum.MeshType.Cylinder
+                    mesh.Scale = Vector3.new(1.2, 0.2, 1.2)
+                    mesh.Parent = peel
+                    
+                    -- Trigger slip on touch
+                    peel.Touched:Connect(function(hit)
+                        local character = hit.Parent
+                        local hum = character:FindFirstChildOfClass("Humanoid")
+                        if hum and character ~= myChar then
+                            TrapService.triggerTrap(character, "Banana", peel.Position)
+                            peel:Destroy()
+                        end
+                    end)
+                    
+                    game:GetService("Debris"):AddItem(peel, 15)
+                    
+                    if ammo.Value <= 0 then
+                        child:Destroy()
+                    end
+                    
+                elseif child.Name == "Yeet Hammer" then
+                    -- Look for players nearby in front
+                    local sphere = workspace:GetPartBoundsInRadius(myHrp.Position + myHrp.CFrame.LookVector * 5, 6)
+                    for _, part in ipairs(sphere) do
+                        local char = part.Parent
+                        if char and char:FindFirstChildOfClass("Humanoid") and char ~= myChar then
+                            TrapService.triggerTrap(char, "YeetHammer", myHrp.Position)
+                            child:Destroy() -- Consumed on hit!
+                            return
+                        end
+                    end
+                end
+            end)
+        end)
+    end
+    
+    local function hookPlayer(player)
+        player.CharacterAdded:Connect(function(char)
+            hookCharacter(player, char)
+        end)
+        if player.Character then
+            hookCharacter(player, player.Character)
+        end
+    end
+    
+    Players.PlayerAdded:Connect(hookPlayer)
+    for _, p in ipairs(Players:GetPlayers()) do
+        hookPlayer(p)
+    end
+    print("[ToolService] Centralized tool listeners loaded.")
+end
+
+return ToolService
