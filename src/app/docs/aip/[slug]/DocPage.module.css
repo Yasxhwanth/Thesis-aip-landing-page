@@ -252,11 +252,7 @@
 
 .tr:hover .td {
   color: var(--text-primary);
-  background: rgba(255, 255, 255, 0.015);
-}
-
-[data-theme="light"] .tr:hover .td {
-  background: rgba(0, 0, 0, 0.01);
+  background: rgba(0, 0, 0, 0.02);
 }
 
 @keyframes fadeUp {

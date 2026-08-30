@@ -101,9 +101,9 @@
   pointer-events: none;
 }
 
-/* ── Info panel — dark ── */
+/* ── Info panel ── */
 .info {
-  background: #111111;
+  background: var(--bg-surface);
   padding: 24px 28px;
   display: flex;
   flex-direction: column;
@@ -119,21 +119,21 @@
 .infoLabel {
   font-size: 15px;
   font-weight: 700;
-  color: #f2f2f2;
+  color: var(--text-primary);
   line-height: 1.2;
   letter-spacing: -0.01em;
 }
 .infoArrow {
   font-size: 16px;
-  color: rgba(255,255,255,0.35);
+  color: var(--text-muted);
   flex-shrink: 0;
   transition: transform 0.2s var(--ease), color 0.2s;
 }
-.card:hover .infoArrow { color: rgba(255,255,255,0.8); }
+.card:hover .infoArrow { color: var(--text-primary); }
 .infoTagline {
   font-size: 13px;
   line-height: 1.5;
-  color: rgba(255,255,255,0.45);
+  color: var(--text-dim);
 }
 .infoTags {
   display: flex;
@@ -146,8 +146,9 @@
   font-size: 9px;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: rgba(255,255,255,0.35);
-  border: 1px solid rgba(255,255,255,0.12);
+  color: var(--text-dim);
+  border: 1px solid var(--border-hover);
+  background: var(--bg-elevated);
   padding: 4px 10px;
   border-radius: 2px;
 }

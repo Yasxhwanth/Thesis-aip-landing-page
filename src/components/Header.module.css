@@ -5,22 +5,16 @@
   right: 0;
   z-index: 100;
   height: 60px;
-  background: rgba(0, 0, 0, 0.4);
+  background: var(--bg-glass);
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
-  border-bottom: 1px solid transparent;
+  border-bottom: 1px solid var(--border);
   transition: border-color 0.3s ease, background 0.3s ease;
 }
-.headerLight {
-  background: rgba(245, 244, 240, 0.75) !important;
-}
 .scrolled {
-  background: rgba(0, 0, 0, 0.88);
-  border-bottom-color: var(--border);
-}
-.headerLight.scrolled {
-  background: rgba(245, 244, 240, 0.95) !important;
-  border-bottom-color: var(--border);
+  background: var(--bg-surface);
+  border-bottom-color: var(--border-hover);
+  box-shadow: var(--shadow-card);
 }
 .inner {
   height: 100%;
@@ -40,6 +34,7 @@
   font-weight: 700;
   font-size: 16px;
   letter-spacing: 0.1em;
+  color: var(--text-primary);
   flex-shrink: 0;
 }
 .logoMark { color: var(--accent); }
@@ -57,7 +52,7 @@
   color: var(--text-dim);
   transition: color 0.15s;
 }
-.navLink:hover { color: var(--accent); }
+.navLink:hover { color: var(--text-primary); }
 
 /* ─── Actions group ─── */
 .actions {
@@ -65,58 +60,6 @@
   display: flex;
   align-items: center;
   gap: 12px;
-}
-
-/* ─── Theme Toggle ─── */
-.themeToggle {
-  background: none;
-  border: none;
-  cursor: pointer;
-  padding: 0;
-  display: flex;
-  align-items: center;
-}
-.toggleTrack {
-  position: relative;
-  display: flex;
-  align-items: center;
-  width: 44px;
-  height: 24px;
-  background: var(--bg-elevated);
-  border: 1px solid var(--border-hover);
-  border-radius: 12px;
-  padding: 2px;
-  transition: background 0.3s, border-color 0.3s;
-  cursor: pointer;
-  overflow: hidden;
-}
-.toggleTrackLight {
-  background: #e8e7e2;
-  border-color: #c8c5bc;
-}
-.toggleThumb {
-  position: absolute;
-  left: 3px;
-  width: 18px;
-  height: 18px;
-  background: var(--text-dim);
-  border-radius: 50%;
-  transition: transform 0.3s var(--ease), background 0.3s;
-}
-.toggleThumbLight {
-  transform: translateX(20px);
-  background: #333;
-}
-.toggleIcon {
-  position: absolute;
-  right: 6px;
-  font-size: 10px;
-  line-height: 1;
-  transition: right 0.3s var(--ease);
-}
-.toggleThumbLight ~ .toggleIcon {
-  right: auto;
-  left: 6px;
 }
 
 /* ─── Hamburger ─── */
@@ -159,19 +102,6 @@
   text-transform: uppercase;
   padding: 8px 0;
   border-bottom: 1px solid var(--border);
-}
-.mobileThemeRow {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding-top: 4px;
-}
-.mobileThemeLabel {
-  font-family: var(--font-mono);
-  font-size: 9px;
-  letter-spacing: 0.12em;
-  color: var(--text-muted);
-  text-transform: uppercase;
 }
 
 @media (max-width: 768px) {

@@ -2,7 +2,6 @@
 import Link from 'next/link';
 import { useState, useEffect } from 'react';
 import { usePathname } from 'next/navigation';
-import { useTheme } from './ThemeProvider';
 import Logo from './Logo';
 import styles from './Header.module.css';
 
@@ -14,27 +13,9 @@ const NAV = [
   { label: 'SPECS',    href: '#specs' },
 ];
 
-function ThemeToggle() {
-  const { theme, toggle } = useTheme();
-  return (
-    <button
-      onClick={toggle}
-      className={styles.themeToggle}
-      aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
-      title={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
-    >
-      <span className={`${styles.toggleTrack} ${theme === 'light' ? styles.toggleTrackLight : ''}`}>
-        <span className={`${styles.toggleThumb} ${theme === 'light' ? styles.toggleThumbLight : ''}`} />
-        <span className={styles.toggleIcon}>{theme === 'dark' ? '☾' : '☀'}</span>
-      </span>
-    </button>
-  );
-}
-
 export default function Header() {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
-  const { theme } = useTheme();
   const pathname = usePathname();
 
   useEffect(() => {
@@ -51,7 +32,7 @@ export default function Header() {
   };
 
   return (
-    <header className={`${styles.header} ${scrolled ? styles.scrolled : ''} ${theme === 'light' ? styles.headerLight : ''}`}>
+    <header className={`${styles.header} ${scrolled ? styles.scrolled : ''}`}>
       <div className={styles.inner}>
         {/* Logo */}
         <Link href="/" className={styles.logo}>
@@ -71,7 +52,6 @@ export default function Header() {
 
         {/* Right side controls */}
         <div className={styles.actions}>
-          <ThemeToggle />
           <a href="#request" className="btn btn-sm btn-ghost">JOIN THE WAITLIST ↗</a>
         </div>
 
@@ -97,10 +77,6 @@ export default function Header() {
           <Link href={getHref('#request')} className={styles.mobileLink} onClick={() => setMenuOpen(false)}>
             JOIN THE WAITLIST
           </Link>
-          <div className={styles.mobileThemeRow}>
-            <ThemeToggle />
-            <span className={styles.mobileThemeLabel}>TOGGLE THEME</span>
-          </div>
         </nav>
       )}
     </header>
